@@ -1,0 +1,130 @@
+/* Container matching the card look in screenshot */
+.enrollment-container {
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Soft shadow */
+    margin: 30px auto;
+    max-width: 1200px;
+    min-height: 400px; /* Ensure visual height even if empty */
+}
+
+/* Header Section */
+.enrollment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.enrollment-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+/* Controls (Search) */
+.enrollment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.enrollment-search {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.enrollment-search:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Table Styling to match screenshot dark header */
+.enrollment-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    color: #212529;
+}
+
+.enrollment-table-header {
+    background-color: #343a40; /* Dark Grey/Black from screenshot */
+    color: #fff;
+}
+
+.enrollment-table-header th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    border-top: none;
+    font-size: 14px;
+}
+
+.enrollment-table-body td {
+    padding: 12px;
+    vertical-align: middle;
+    border-top: 1px solid #dee2e6;
+    font-size: 14px;
+    color: #495057;
+}
+
+/* Zebra Striping */
+.enrollment-table-body tr:nth-of-type(odd) {
+    background-color: rgba(0,0,0,.05);
+}
+
+.enrollment-empty {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    font-size: 16px;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.badge-active { background-color: #d4edda; color: #155724; }
+.badge-inactive { background-color: #f8d7da; color: #721c24; }
+
+/* Buttons */
+.btn-unenroll {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-unenroll:hover {
+    background-color: #c82333;
+}
+
+/* Footer / Pagination Area */
+.enrollment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.enrollment-entries-info {
+    color: #6c757d;
+    font-size: 14px;
+}

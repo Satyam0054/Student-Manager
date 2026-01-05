@@ -1,0 +1,226 @@
+/* =========================================
+   1. Main Card Container
+   ========================================= */
+.courses-container {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Subtle Bootstrap-like shadow */
+  margin: 2rem auto; /* Centers the card vertically and horizontally */
+  max-width: 1100px; /* Restricts width so it doesn't stretch too far */
+  width: 95%;        /* Responsive width */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* =========================================
+   2. Header Section (Title + Search + Add)
+   ========================================= */
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f0f0f0; /* Optional faint divider line */
+}
+
+.courses-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.courses-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Search Input */
+.courses-search {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  width: 250px;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.courses-search:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Add New Button (Blue) */
+.courses-btn-add {
+  background-color: #0d6efd; /* Bootstrap Blue */
+  color: white;
+  border: none;
+  padding: 0.375rem 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.courses-btn-add:hover {
+  background-color: #0b5ed7;
+}
+
+/* =========================================
+   3. Table Styling
+   ========================================= */
+.courses-table {
+  width: 100%;
+  border-collapse: collapse; /* Ensures borders touch */
+  margin-bottom: 1rem;
+}
+
+/* Header Row (Dark Background) */
+.courses-table-header th {
+  background-color: #212529; /* Dark Charcoal color from screenshot */
+  color: #ffffff;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: none;
+}
+
+/* Body Rows */
+.courses-table-row {
+  border-bottom: 1px solid #dee2e6; /* Light grey divider */
+}
+
+.courses-table-row:hover {
+  background-color: #f8f9fa; /* Slight hover effect */
+}
+
+.courses-table-body td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  color: #212529;
+}
+
+/* Specific Cell Styling */
+.courses-cell-id {
+  width: 10%;
+}
+
+.courses-cell-name {
+  font-weight: 600; /* Bolds the Name like in screenshot */
+  color: #212529;
+}
+
+/* Action Buttons Column */
+.courses-cell-actions {
+  text-align: right; /* Aligns buttons to the right */
+  white-space: nowrap;
+}
+
+/* Edit Button (Yellow) */
+.courses-btn-edit {
+  background-color: #ffc107;
+  color: #000; /* Black text usually provides better contrast on yellow */
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  margin-right: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.courses-btn-edit:hover {
+  background-color: #e0a800;
+}
+
+/* Delete Button (Red) */
+.courses-btn-delete {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.courses-btn-delete:hover {
+  background-color: #bb2d3b;
+}
+
+.courses-empty {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* =========================================
+   4. Footer / Pagination
+   ========================================= */
+.courses-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+}
+
+.courses-entries-info {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.courses-pagination {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.page-item {
+  margin: 0 2px;
+}
+
+.courses-page-btn, 
+.courses-page-current {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.9rem;
+  color: #0d6efd;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.courses-page-btn:hover {
+  background-color: #e9ecef;
+  color: #0a58ca;
+}
+
+/* Active Page Style (Blue background) */
+.page-item.active .courses-page-current {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.page-item.disabled .courses-page-btn {
+  color: #6c757d;
+  pointer-events: none;
+  background-color: #fff;
+  border-color: #dee2e6;
+}
+
+/* =========================================
+   5. Loading Spinner
+   ========================================= */
+.courses-loading {
+  text-align: center;
+  padding: 3rem;
+}

@@ -1,0 +1,133 @@
+<div class="container">
+  <div class="card">
+    <h2>Register</h2>
+    
+    <form #regForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="form-group">
+        <label for="role">Register as</label>
+        <select 
+          id="role" 
+          name="role" 
+          [(ngModel)]="role" 
+          [disabled]="isLoading"
+          class="form-control"
+          style="width: 100%; padding: 8px; margin-top: 5px;"
+        >
+          <option value="Student">Student</option>
+          <option value="Faculty">Faculty</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="role === 'Student'">
+        <label for="studentId">Student ID</label>
+        <input 
+          type="text" 
+          id="studentId" 
+          name="studentId"
+          [(ngModel)]="studentId" 
+          #studentIdRef="ngModel"
+          placeholder="Enter student ID"
+          [disabled]="isLoading"
+          required
+        />
+        <div class="error-text" *ngIf="studentIdRef.invalid && (studentIdRef.dirty || studentIdRef.touched)">
+          Student ID is required.
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="role === 'Faculty'">
+        <label for="facultyId">Faculty ID</label>
+        <input 
+          type="text" 
+          id="facultyId" 
+          name="facultyId"
+          [(ngModel)]="facultyId" 
+          #facultyIdRef="ngModel"
+          placeholder="Enter Faculty ID"
+          [disabled]="isLoading"
+          required
+        />
+        <div class="error-text" *ngIf="facultyIdRef.invalid && (facultyIdRef.dirty || facultyIdRef.touched)">
+          Faculty ID is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name"
+          [(ngModel)]="name" 
+          #nameRef="ngModel"
+          placeholder="Enter your name"
+          [disabled]="isLoading"
+          required
+        />
+        <div class="error-text" *ngIf="nameRef.invalid && (nameRef.dirty || nameRef.touched)">
+          Please fill all required fields.
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email"
+          [(ngModel)]="email" 
+          #emailRef="ngModel"
+          placeholder="Enter your email"
+          [disabled]="isLoading"
+          required
+          pattern=".*@.*"
+        />
+        <div class="error-text" *ngIf="emailRef.invalid && (emailRef.dirty || emailRef.touched)">
+          <span *ngIf="emailRef.errors?.['required']">Please fill all required fields.</span>
+          <span *ngIf="emailRef.errors?.['pattern']">Email must be of format email (must contain @ symbol).</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password"
+          [(ngModel)]="password" 
+          #passRef="ngModel"
+          placeholder="Enter your password"
+          [disabled]="isLoading"
+          required
+          pattern="^(?=.*[^a-zA-Z0-9]).{8,}$"
+        />
+        <div class="error-text" *ngIf="passRef.invalid && (passRef.dirty || passRef.touched)">
+          <span *ngIf="passRef.errors?.['required']">Please fill all required fields.</span>
+          <span *ngIf="passRef.errors?.['pattern']">Password must be 8 characters with at least one special character.</span>
+        </div>
+      </div>
+
+      <div class="error" *ngIf="errorMessage" style="color: red; margin-bottom: 10px;">
+        {{ errorMessage }}
+      </div>
+
+      <div class="success" *ngIf="successMessage" style="color: green; margin-bottom: 10px;">
+        {{ successMessage }}
+      </div>
+
+      <div class="loading" *ngIf="isLoading">
+        Registering...
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-submit" [disabled]="!regForm.form.valid || isLoading">
+          {{ isLoading ? 'Please wait...' : 'Submit' }}
+        </button>
+        <button type="button" class="btn btn-back" (click)="goBack()" [disabled]="isLoading">
+          Back
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

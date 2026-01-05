@@ -1,0 +1,13 @@
+# --- Angular / Node ---
+node_modules/
+dist/
+.angular/
+package-lock.json # Optional: keep if you want version locking, remove if you don't
+.vscode/
+
+# --- .NET / C# ---
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json # Optional: keep secrets local

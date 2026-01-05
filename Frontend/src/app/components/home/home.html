@@ -1,0 +1,55 @@
+<div class="dashboard-container">
+  
+  <header class="dashboard-header">
+    <h1>Welcome to Student Manager</h1>
+    <p *ngIf="userRole === 'Student'">Manage your courses and view your results here.</p>
+  </header>
+
+  <div *ngIf="isLoading()" class="loading-container">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="!isLoading() && userRole !== 'Student'" class="stats-grid">
+    
+    <div class="stat-card card-students">
+      <div class="icon-circle">👨‍🎓</div>
+      <div class="stat-info">
+        <h3>Total Students</h3>
+        <span class="count">{{ stats().totalStudents }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card card-courses">
+      <div class="icon-circle">📚</div>
+      <div class="stat-info">
+        <h3>Total Courses</h3>
+        <span class="count">{{ stats().totalCourses }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card card-faculties">
+      <div class="icon-circle">👨‍🏫</div>
+      <div class="stat-info">
+        <h3>Total Faculties</h3>
+        <span class="count">{{ stats().totalFaculties }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card card-departments">
+      <div class="icon-circle">🏛️</div>
+      <div class="stat-info">
+        <h3>Departments</h3>
+        <span class="count">{{ stats().totalDepartments }}</span>
+      </div>
+    </div>
+
+  </div> 
+
+  <div *ngIf="!isLoading() && userRole === 'Student'" class="student-banner">
+    <div class="banner-content">
+      <h2>Welcome Student!</h2>
+      <p>Go to <strong>Enrollments</strong> to check your classes or <strong>Results</strong> to see your grades.</p>
+    </div>
+  </div>
+
+</div>

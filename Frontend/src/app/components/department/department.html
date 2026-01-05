@@ -1,0 +1,101 @@
+<div class="container">
+  
+  <div class="header-row">
+    <h2>Departments</h2>
+    
+    <div class="controls">
+      <input 
+        type="text" 
+        class="search-input"
+        placeholder="Search Departments..." 
+        [(ngModel)]="searchText" 
+        (input)="onSearch()"
+      >
+      <button *ngIf="userRole === 'Faculty'" class="btn-add" (click)="openAddModal()">
+        + Add New
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <p>Loading data...</p>
+  </div>
+
+  <div class="table-wrapper" *ngIf="!isLoading">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th style="width: 10%;">ID</th>
+          <th>Department Name</th>
+          <th style="width: 20%; text-align: center;" *ngIf="userRole === 'Faculty'">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of departments">
+          <td>{{ d.departmentID || d.DepartmentID }}</td>
+          <td style="font-weight: bold; color: #2c3e50;">
+            {{ d.departmentName || d.DepartmentName }}
+          </td>
+          
+          <td *ngIf="userRole === 'Faculty'" style="text-align: center;">
+            <button class="btn-edit" (click)="openEditModal(d.departmentID ?? d.DepartmentID)">
+              Edit
+            </button>
+            <button class="btn-delete" (click)="onDelete(d.departmentID ??  d.DepartmentID)">
+              Delete
+            </button>
+          </td>
+        </tr>
+        
+        <tr *ngIf="departments.length === 0">
+          <td [attr.colspan]="userRole === 'Faculty' ? 3 : 2" style="text-align: center; padding: 30px; color: #999;">
+            No departments found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination-row" *ngIf="!isLoading && totalRecords > 0">
+    <span>
+      Showing {{ (currentPage - 1) * pageSize + 1 }} to {{ min(currentPage * pageSize, totalRecords) }} of {{ totalRecords }} entries
+    </span>
+    
+    <app-pagination 
+      [totalRecords]="totalRecords"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+
+  <div class="edit-modal-overlay" *ngIf="isModalOpen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+    <div class="edit-modal-content" style="background: white; padding: 25px; border-radius: 8px; width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+      
+      <h2 style="margin-top: 0; margin-bottom: 20px;">
+        {{ isEditMode ? 'Edit Department' : 'Add New Department' }}
+      </h2>
+      
+      <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Department ID</label>
+        <input 
+            type="text" 
+            [value]="isEditMode ? currentDepartment.departmentID : 'Auto Generated'"
+            disabled 
+            style="width: 100%; padding: 8px; border: 1px solid #ddd; background: #e9ecef; border-radius: 4px; font-weight: bold;">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Department Name</label>
+        <input type="text" [(ngModel)]="currentDepartment.departmentName" placeholder="Enter department name" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button (click)="closeModal()" style="padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">Cancel</button>
+        <button (click)="saveDepartment()" style="padding: 8px 16px; border: none; background: #007bff; color: white; border-radius: 4px; cursor: pointer;">
+            {{ isEditMode ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

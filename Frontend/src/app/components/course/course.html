@@ -1,0 +1,136 @@
+<div class="courses-container">
+  <div class="courses-header">
+    <h2 class="courses-title">Courses</h2>
+    <div class="courses-actions">
+      <input type="text" class="courses-search" placeholder="Search Courses..." 
+             [(ngModel)]="searchText" (input)="onSearch()">
+      
+      <button class="courses-btn-add" (click)="openAddModal()" *ngIf="userRole === 'Faculty'">
+        + Add New
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading()" class="courses-loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading()">
+    <table class="courses-table">
+      <thead class="courses-table-header">
+        <tr>
+          <th>ID</th>
+          <th>Code</th>
+          <th>Course Name</th>
+          <th>Faculty ID</th>
+          <th class="text-end" *ngIf="userRole === 'Student'">Enrollment</th> 
+          <th class="text-end" *ngIf="userRole === 'Faculty'">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="courses-table-body">
+        <tr *ngFor="let course of courses()" class="courses-table-row">
+          <td class="courses-cell-id">{{ course.courseID }}</td>
+          <td class="courses-cell-code">{{ course.courseCode }}</td>
+          <td class="courses-cell-name">{{ course.courseName }}</td>
+          <td class="courses-cell-faculty">
+            {{ course.facultyName || course.facultyID }}
+          </td>
+          
+          <td class="courses-cell-actions" *ngIf="userRole === 'Student'">
+            <button 
+              class="btn btn-sm" 
+              [ngClass]="enrolledCourseIds().has(course.courseID) ? 'btn-success' : 'btn-primary'"
+              [disabled]="enrolledCourseIds().has(course.courseID)"
+              (click)="enroll(course.courseID)">
+              
+              {{ enrolledCourseIds().has(course.courseID) ? 'Enrolled' : 'Enroll' }}
+            </button>
+          </td>
+
+          <td class="courses-cell-actions" *ngIf="userRole === 'Faculty'">
+            <button class="courses-btn-edit" (click)="openEditModal(course)">
+              Edit
+            </button>
+            <button class="courses-btn-delete" (click)="deleteCourse(course.courseID)">
+              Delete
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="courses().length === 0">
+          <td [attr.colspan]="userRole === 'Faculty' ? 5 : 5" class="courses-empty">
+            No courses found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="courses-footer">
+      <div class="courses-entries-info">
+        Showing {{ courses().length > 0 ? 1 : 0 }} to {{ courses().length }} of {{ totalRecords }} entries
+      </div>
+      
+      <app-pagination 
+        *ngIf="totalRecords > 0"
+        [totalRecords]="totalRecords"
+        [pageSize]="pageSize"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+
+    </div>
+  </div>
+
+  <div class="modal" [class.d-block]="isModalOpen" tabindex="-1" *ngIf="isModalOpen">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title">{{modalTitle}}</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Course ID</label>
+            <input type="text" class="form-control" 
+                   [value]="isEditMode ? currentCourse.courseID : 'Auto Generated'"
+                   disabled 
+                   style="background-color: #e9ecef; font-weight: bold;">
+          </div>
+  
+          <div class="mb-3">
+            <label class="form-label fw-bold">Course Code</label>
+            <input type="number" class="form-control" 
+                   [(ngModel)]="currentCourse.courseCode" 
+                   placeholder="Enter Course Code">
+          </div>
+  
+          <div class="mb-3">
+            <label class="form-label fw-bold">Course Name</label>
+            <input type="text" class="form-control" 
+                   [(ngModel)]="currentCourse.courseName" 
+                   placeholder="Enter Course Name">
+          </div>
+  
+          <div class="mb-3">
+            <label class="form-label fw-bold">Faculty</label>
+            <select class="form-select" [(ngModel)]="currentCourse.facultyID">
+              <option [value]="0" disabled>-- Select Faculty --</option>
+              <option *ngFor="let f of faculties()" [value]="f.facultyID">
+                {{f.name}}
+              </option>
+            </select>
+          </div>
+  
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+          <button type="button" class="btn btn-primary" (click)="saveCourse()">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-backdrop fade show" *ngIf="isModalOpen"></div>
+</div>

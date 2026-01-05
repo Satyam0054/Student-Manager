@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudentManager.API/StudentManager.API.csproj" />
+  <Project Path="StudentManager.BLL/StudentManager.BLL.csproj" />
+  <Project Path="StudentManager.DAL/StudentManager.DAL.csproj" />
+  <Project Path="StudentManager.Tests/StudentManager.Tests.csproj" Id="8386c0e7-215e-4cdc-91ed-e41006cbcc0b" />
+</Solution>

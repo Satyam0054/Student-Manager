@@ -1,0 +1,21 @@
+<div class="pagination-container" *ngIf="totalRecords > 0">
+  
+  <span class="pagination-info">
+    Showing page {{ currentPage }} of {{ totalPages }}
+  </span>
+
+  <ul class="pagination-list">
+    <li [class.disabled]="currentPage === 1">
+      <button (click)="changePage(currentPage - 1)">Previous</button>
+    </li>
+
+    <li *ngFor="let page of pages" [class.active]="page === currentPage">
+      <button (click)="changePage(page)">{{ page }}</button>
+    </li>
+
+    <li [class.disabled]="currentPage === totalPages">
+      <button (click)="changePage(currentPage + 1)">Next</button>
+    </li>
+  </ul>
+
+</div>

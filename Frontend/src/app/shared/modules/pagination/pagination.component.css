@@ -1,0 +1,5 @@
+.pagination-container { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; }
+.pagination-list { list-style: none; display: flex; gap: 5px; padding: 0; margin: 0; }
+.pagination-list button { padding: 5px 10px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 4px; }
+.pagination-list li.active button { background-color: #007bff; color: white; border-color: #007bff; }
+.pagination-list li.disabled button { background-color: #eee; cursor: not-allowed; color: #aaa; }

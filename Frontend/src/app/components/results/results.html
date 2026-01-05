@@ -1,0 +1,114 @@
+<div class="results-container">
+  
+  <div class="results-header">
+    <h2 class="results-title">
+      {{ userRole === 'Student' ? 'My Results' : 'Manage Results' }}
+    </h2>
+    <div class="results-actions">
+      <input type="text" class="results-search" 
+             placeholder="Search results..." 
+             [(ngModel)]="searchText" (input)="onSearch()">
+      
+      <button class="btn-add" (click)="openAddModal()" *ngIf="userRole !== 'Student'">
+        + Add Result
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading()" class="loading-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="!isLoading()">
+    <table class="results-table">
+      <thead class="table-header">
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Course Name</th>
+          <th>Marks Obtained</th>
+          <th *ngIf="userRole !== 'Student'" style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="table-body">
+        <tr *ngFor="let item of displayedResults()">
+          <td>{{ item.resultID }}</td>
+          <td style="font-weight: 500;">{{ item.studentName }}</td>
+          <td>{{ item.courseName }}</td>
+          
+          <td>
+            <span class="marks-badge" [ngClass]="(item.marks || 0) >= 40 ? 'pass' : 'fail'">
+              {{ item.marks }}
+            </span>
+          </td>
+
+          <td *ngIf="userRole !== 'Student'" class="actions-cell">
+            <button class="btn-edit" (click)="openEditModal(item)">Edit</button>
+            <button class="btn-delete" (click)="deleteResult(item.resultID)">Delete</button>
+          </td>
+        </tr>
+        
+        <tr *ngIf="displayedResults().length === 0">
+          <td [attr.colspan]="userRole !== 'Student' ? 5 : 4" class="empty-state">
+            No results found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="results-footer">
+      <div class="entries-info">
+        Showing {{ displayedResults().length > 0 ? ((currentPage-1)*pageSize)+1 : 0 }} 
+        to {{ ((currentPage-1)*pageSize) + displayedResults().length }} 
+        of {{ totalRecords }} entries
+      </div>
+      
+      <app-pagination 
+        *ngIf="totalRecords > 0"
+        [totalRecords]="totalRecords"
+        [pageSize]="pageSize"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="isModalOpen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>{{ modalTitle }}</h5>
+        <button class="btn-close" (click)="closeModal()">×</button>
+      </div>
+      
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label>Select Student & Course</label>
+          <select class="form-control" [(ngModel)]="currentResult.enrollmentID" [disabled]="isEditMode">
+            <option [value]="0" disabled>-- Select --</option>
+            <option *ngFor="let opt of enrollmentOptions()" [value]="opt.enrollmentID">
+              {{ opt.studentName }} - {{ opt.courseName }}
+            </option>
+          </select>
+          <small class="text-muted" *ngIf="isEditMode">
+            You cannot change the student while editing.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Marks Obtained</label>
+          <input type="number" class="form-control" 
+                 [(ngModel)]="currentResult.marks" 
+                 placeholder="Enter marks (0-100)">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn-primary" (click)="saveResult()">Save</button>
+      </div>
+    </div>
+  </div>
+
+</div>

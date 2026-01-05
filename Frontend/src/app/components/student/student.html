@@ -1,0 +1,82 @@
+<div class="container">
+  
+  <div class="header-row">
+    <h2>Student Directory</h2>
+    
+    <div class="controls">
+      <input 
+        type="text" 
+        class="search-input"
+        placeholder="Search Students..." 
+        [(ngModel)]="searchText" 
+        (input)="onSearch()"
+      >
+      <button *ngIf="userRole === 'Faculty'" class="btn-add" (click)="openAddPage()">
+        + Add Student
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <p>Loading student records...</p>
+  </div>
+
+  <div class="table-wrapper" *ngIf="!isLoading">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Birth Date</th>
+          <th>Address</th>
+          <th>Contact</th>
+          <th>Sem</th>
+          <th>Dept Name</th>
+          <th style="min-width: 140px; text-align: center;" *ngIf="userRole === 'Faculty'">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students">
+          <td>{{ s.studentID || s.StudentID }}</td>
+          <td style="font-weight: bold; color: #2c3e50;">{{ s.name || s.Name }}</td>
+          <td>{{ s.email || s.Email }}</td>
+          <td>{{ (s.dateOfBirth || s.DateOfBirth) | date:'mediumDate' }}</td>
+          <td>{{ s.address || s.Address }}</td>
+          <td>{{ s.contactDetails || s.ContactDetails }}</td>
+          <td>{{ s.semester || s.Semester }}</td>
+          <td>
+            <span style="background-color: #e3f2fd; color: #0d47a1; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">
+              {{ s.departmentName || s.DepartmentName || 'N/A' }}
+            </span>
+          </td>
+          
+          <td *ngIf="userRole === 'Faculty'" style="text-align: center;">
+            <button class="btn-edit" (click)="onEdit(s)">
+              Edit
+            </button>
+            <button class="btn-delete" (click)="onDelete(s.studentID || s.StudentID)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="students.length === 0">
+          <td [attr.colspan]="userRole === 'Faculty' ? 10 : 9" style="text-align: center; padding: 30px; color: #999;">
+            No students found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination-row" *ngIf="!isLoading && totalRecords > 0">
+    <app-pagination 
+      [totalRecords]="totalRecords" 
+      [pageSize]="pageSize" 
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+
+</div>

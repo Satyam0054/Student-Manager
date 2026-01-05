@@ -1,0 +1,91 @@
+<div class="enrollment-container">
+  
+  <div class="enrollment-header">
+    <h2 class="enrollment-title">
+      {{ userRole === 'Student' ? 'My Enrollments' : 'Enrolled Students' }}
+    </h2>
+    <div class="enrollment-actions">
+      <input type="text" class="enrollment-search" 
+             placeholder="Search..." 
+             [(ngModel)]="searchText" (input)="onSearch()">
+    </div>
+  </div>
+
+  <div *ngIf="isLoading()" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading()">
+    <table class="enrollment-table">
+      <thead class="enrollment-table-header">
+        <tr>
+          <th style="width: 80px;">ID</th>
+          
+          <th>{{ userRole === 'Student' ? 'Course Name' : 'Student Name' }}</th>
+          
+          <th>{{ userRole === 'Student' ? 'Status' : 'Course Name' }}</th>
+
+          <th>Date Joined</th>
+          
+          <th *ngIf="userRole === 'Student'" style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="enrollment-table-body">
+        
+        <tr *ngFor="let item of displayedEnrollments()">
+          <td>{{ item.enrollmentID }}</td>
+          
+          <td style="font-weight: 500;">
+            {{ userRole === 'Student' ? item.courseName : item.studentName }}
+          </td>
+          
+          <td>
+            <ng-container *ngIf="userRole === 'Student'">
+              <span class="badge" [ngClass]="item.enrollmentStatus === 'Active' ? 'badge-active' : 'badge-inactive'">
+                {{ item.enrollmentStatus }}
+              </span>
+            </ng-container>
+            <ng-container *ngIf="userRole !== 'Student'">
+               {{ item.courseName }}
+            </ng-container>
+          </td>
+
+          <td>{{ item.dateOfEnrollment | date:'mediumDate' }}</td>
+          
+          <td *ngIf="userRole === 'Student'" style="text-align: right;">
+            <button class="btn-unenroll" (click)="unenroll(item.enrollmentID)">
+              Unenroll
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="displayedEnrollments().length === 0">
+          <td [attr.colspan]="userRole === 'Student' ? 5 : 4" class="enrollment-empty">
+            No enrollments found.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="enrollment-footer">
+      <div class="enrollment-entries-info">
+        Showing {{ displayedEnrollments().length > 0 ? ((currentPage-1)*pageSize)+1 : 0 }} 
+        to {{ ((currentPage-1)*pageSize) + displayedEnrollments().length }} 
+        of {{ totalRecords }} entries
+      </div>
+      
+      <app-pagination 
+        *ngIf="totalRecords > 0"
+        [totalRecords]="totalRecords"
+        [pageSize]="pageSize"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+
+    </div>
+  </div>
+
+</div>

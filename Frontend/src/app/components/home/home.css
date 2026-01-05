@@ -1,0 +1,132 @@
+/* Container */
+.dashboard-container {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Header */
+.dashboard-header {
+    margin-bottom: 30px;
+}
+.dashboard-header h1 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+.dashboard-header p {
+    color: #7f8c8d;
+}
+
+/* GRID SYSTEM - This fixes the "stretching" issue */
+.stats-grid {
+    display: grid;
+    /* This creates 4 equal columns. If screen is too small, it wraps automatically */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px; /* Space between cards */
+}
+
+/* CARD STYLING - Colorful & Compact */
+.stat-card {
+    border-radius: 15px;
+    padding: 25px;
+    display: flex; /* Aligns Icon and Text side-by-side */
+    align-items: center;
+    color: white; /* White text looks best on colorful backgrounds */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Soft shadow for depth */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    height: 120px; /* Fixed height ensures uniformity */
+}
+
+/* Hover Effect - Slight lift */
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* --- COLORFUL GRADIENTS --- */
+.card-students {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-courses {
+    background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+}
+
+.card-faculties {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.card-departments {
+    background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+}
+
+/* ICON & TEXT */
+.icon-circle {
+    background: rgba(255,255,255,0.25); /* Semi-transparent white circle */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin-right: 20px;
+    flex-shrink: 0; /* Prevents icon from squishing */
+}
+
+.stat-info h3 {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.stat-info .count {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Loading Spinner */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ... existing styles ... */
+
+/* Student Specific Banner */
+.student-banner {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-top: 10px;
+}
+
+.banner-content h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.banner-content p {
+    font-size: 16px;
+    opacity: 0.9;
+}
